@@ -1,0 +1,242 @@
+{
+  "scope": "Selected candidate occurrences, not every page screened. Multiple tasks may share a report. Evidence fields paraphrase the cited round. Pending and excluded rows are research only.",
+  "repository": "Main 98d0f9e, curriculum, scenario records, OA catalogue and placement batches 01 through 10 including the three open PRs. Reviewed related titles, operations and output requirements against prior research.",
+  "platformCoverage": "Keyword and manual comparisons using LeetCode, AtCoder and Codeforces title indexes, GFG DSA slugs and partial public archives for HackerRank, HackerEarth, CodeChef, SPOJ, InterviewBit and CodeSignal. Coverage varies. Private assessments, translations and differently titled equivalents may be absent. A negative result is not proof of global uniqueness.",
+  "candidates": [
+    {
+      "company": "Curefit",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/curefit-interview-experience-for-internship-off-campus-2022/",
+      "assessment": "Off-campus internship, second round online coding test on HackerEarth",
+      "question": "Given N strings of equal length and an integer K, choose two strings and swap their characters at the same index in one operation. Decide whether any number of operations can make at least K of the strings identical.",
+      "evidence": "Question 1 specifies swap(A[i], B[i]) and asks for at least K equal strings.",
+      "missing": "The report gives no alphabet or numeric bounds.",
+      "repository": "No match for swaps across rows within a column.",
+      "platforms": "No match found. LeetCode 1790 allows one swap inside a string and compares two strings.",
+      "decision": "verified",
+      "id": "OA-CRX-CUREFIT-COLUMN-SWAPS"
+    },
+    {
+      "company": "DE Shaw",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/de-shaw-interview-experience-for-internship/",
+      "assessment": "Internship, first online coding round",
+      "question": "Given an m by n grid of numbers, divide it into four parts with one horizontal cut between rows and one vertical cut between columns. Sum the entries within each part, take the absolute value of each of the four sums and return the smallest possible total of those absolute values.",
+      "evidence": "Question 1 defines the absolute sum as the absolute value of the sum of all entries in a part.",
+      "missing": "Grid size and value bounds are unspecified.",
+      "repository": "Equal Sum Grid Partition I uses a single cut and tests equality. Quadrant Queries tracks points.",
+      "platforms": "No match found. LeetCode 3546 and 3548 test two-part equality, with a possible cell discount in the latter.",
+      "decision": "verified",
+      "id": "OA-CRX-DESHAW-FOUR-REGIONS"
+    },
+    {
+      "company": "Intuit",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/intuit-interview-experience-set-13-campus/",
+      "assessment": "Campus recruitment, online round with four coding questions",
+      "question": "Given n and a string of length n, output one length for each nonempty prefix in increasing order of prefix length. For each prefix, find the maximum length of a contiguous palindrome anywhere inside it. For ababa the reported output is 1 1 3 3 5.",
+      "evidence": "Question 4 asks for every prefix. The worked example gives length 3 for abab and length 5 for ababa.",
+      "missing": "No alphabet or input limit is stated.",
+      "repository": "The curriculum asks for a single longest palindromic substring. Here the output is a sequence of prefix maxima.",
+      "platforms": "No match found. LeetCode 5 returns one substring. GFG longest palindromic prefix requires the palindrome to start at the beginning.",
+      "decision": "verified",
+      "id": "OA-CRX-INTUIT-PREFIX-PALINDROMES"
+    },
+    {
+      "company": "Sprinklr",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/sprinklr-interview-experience-for-product-intern/",
+      "assessment": "Campus product internship, first online coding round",
+      "question": "Given a tree of N nodes with initial values and a sequence of queries (u, v, x), add x to every node on the path from u to v for each query. After all updates, return the sum over all nodes of the absolute difference between the final value and the initial value of that node.",
+      "evidence": "The third task applies x to all nodes on the path and takes absolute differences only after all queries.",
+      "missing": "The report specifies neither the sign of x nor numeric limits.",
+      "repository": "SCENARIO-159 counts paths per node. Here the updates have weights and the result is one aggregate after accumulation.",
+      "platforms": "No match found. CSES 1136 has unit contributions and returns a vector.",
+      "decision": "verified",
+      "id": "OA-CRX-SPRINKLR-PATH-CHANGE"
+    },
+    {
+      "company": "AQR Capital Management",
+      "sourceUrl": "https://github.com/CC-MNNIT/cc-website/blob/2b51131e6e817f469b88ad29733af4afd964e6e8/content/blog/2026/2026-06-18-AQR_Internship-Experience.md",
+      "assessment": "MNNIT software engineering OA",
+      "question": "Binary search on the answer",
+      "evidence": "The OA list calls the second task medium-hard. Range updates belong to a later interview.",
+      "missing": "No predicate, objective or inputs.",
+      "repository": "No comparable match established from the available details.",
+      "platforms": "Insufficient detail for a meaningful equivalence decision.",
+      "decision": "pending_review"
+    },
+    {
+      "company": "project44",
+      "sourceUrl": "https://github.com/sairohan0/sairohan0.github.io/blob/94a9b784b8a33536b26bd4e443a942bbc5624502/src/content/interviews/project44.md",
+      "assessment": "Backend engineer OA, 90 minutes",
+      "question": "Second task on dynamic programming",
+      "evidence": "September 3 account distinguishes the two OA tasks from later interview questions.",
+      "missing": "No recurrence, input or output.",
+      "repository": "No comparable match established from the available details.",
+      "platforms": "Insufficient detail for a meaningful equivalence decision.",
+      "decision": "pending_review"
+    },
+    {
+      "company": "Arcesium",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/arcesium-interview-experience-for-on-campus-internship-2021/",
+      "assessment": "MNIT Jaipur internship test on HackerRank",
+      "question": "Convert the first n+1 bits on day n to decimal.",
+      "evidence": "The initial stream is 1000... and i >= 1 takes the previous XOR of i-1 and i.",
+      "missing": "Index zero update and day numbering unclear.",
+      "repository": "No comparable match established from the available details.",
+      "platforms": "Pascal parity is related but depends on the boundary condition.",
+      "decision": "pending_review"
+    },
+    {
+      "company": "Directi",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/directi-interview-questions/",
+      "assessment": "Campus coding round 1",
+      "question": "Count objects containing every requested property pair.",
+      "evidence": "Question 2 describes sets of one to four key-value pairs.",
+      "missing": "No explicit confirmation of online delivery.",
+      "repository": "No matching property-set query located.",
+      "platforms": "No clear match identified for Database Queries. The round context remains insufficient.",
+      "decision": "pending_review"
+    },
+    {
+      "company": "Intuit",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/intuit-interview-experience-for-swe-summer-internship/",
+      "assessment": "July 2020 online test on HackerRank",
+      "question": "Count strict four-neighbor maxima in a grid.",
+      "evidence": "Q1 compares an integer with its four neighbors.",
+      "missing": "Treatment of boundary cells unspecified.",
+      "repository": "Finding one peak differs from counting peaks.",
+      "platforms": "LeetCode 1901 asks for one peak. Its border convention cannot be assumed here.",
+      "decision": "pending_review"
+    },
+    {
+      "company": "Swiggy",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/swiggy-interview-experience-for-sde-ii/",
+      "assessment": "SDE-II online coding round on HackerRank",
+      "question": "Can directed substitutions make a string uniform?",
+      "evidence": "Flexible Strings allows repeated rules in any order and converts abccc to ccccc.",
+      "missing": "No alphabet bounds. Distinctness unresolved.",
+      "repository": "No exact flexible strings task located.",
+      "platforms": "Meta Hacker Cup Consistency Chapter 2 minimizes substitutions. Feasibility alone may be too close.",
+      "decision": "pending_review"
+    },
+    {
+      "company": "Works Applications",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/works-applications-co-ltd-japan-interview-set-2/",
+      "assessment": "Online coding round 1",
+      "question": "Shortest orthogonal S to G walk visiting all checkpoints.",
+      "evidence": "Q1 specifies walls, up to 18 checkpoints and -1 for invalid or impossible maps.",
+      "missing": "Distinctness unresolved.",
+      "repository": "Shortest Path Visiting All Nodes lacks fixed endpoints.",
+      "platforms": "Very close to BOJ 17244 and SPOJ CLEANRBT. The latter has no required exit. Hold for exact comparison.",
+      "decision": "pending_review"
+    },
+    {
+      "company": "LinkedIn",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/linkedin-interview-experience-set-3-campus/",
+      "assessment": "Campus online round, 60 minutes",
+      "question": "Count four-symbol arrangements with given counts and no adjacent repeats modulo 1000000007.",
+      "evidence": "Q3 confirms all counts and modulus in a second account.",
+      "missing": "No size bounds. No new distinction from known arrangements.",
+      "repository": "Previously held in Batch 10.",
+      "platforms": "GFG ball arrangements with three types use the same recurrence. A fourth type alone is weak differentiation.",
+      "decision": "pending_review"
+    },
+    {
+      "company": "Visa",
+      "sourceUrl": "https://github.com/CC-MNNIT/cc-website/blob/2b51131e6e817f469b88ad29733af4afd964e6e8/content/blog/2026/2026-03-11-visa-internship-experience.md",
+      "assessment": "MNNIT 70-minute internship OA",
+      "question": "Order directed vertices topologically.",
+      "evidence": "Q4 explicitly asks for a topological ordering from edges.",
+      "missing": "No further reconstruction needed for exclusion.",
+      "repository": "Course Schedule II",
+      "platforms": "LeetCode 210",
+      "decision": "excluded"
+    },
+    {
+      "company": "Curefit",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/curefit-interview-experience-for-internship-off-campus-2022/",
+      "assessment": "Online coding Q2",
+      "question": "Count points in each disk.",
+      "evidence": "Origin-centered circles include the boundary.",
+      "missing": "No further reconstruction needed for exclusion.",
+      "repository": "Queries on Number of Points Inside a Circle",
+      "platforms": "LeetCode 1828 restricted to the origin",
+      "decision": "excluded"
+    },
+    {
+      "company": "LinkedIn",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/linkedin-interview-experience-on-campus-for-sde-internship/",
+      "assessment": "Campus internship OA on HackerRank",
+      "question": "Maximize revenue from rose and lily bouquets.",
+      "evidence": "Q2 specifies adjacent groups of two or three flowers priced p and q.",
+      "missing": "No further reconstruction needed for exclusion.",
+      "repository": "PR #21 Flipkart bouquet task",
+      "platforms": "Repository collision sufficient. No independent platform claim.",
+      "decision": "excluded"
+    },
+    {
+      "company": "Indeed",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/indeed-internship-interview-experience-2022/",
+      "assessment": "IIT Mandi online coding test",
+      "question": "Mark edges on any shortest path.",
+      "evidence": "The second task returns one indicator per edge for the given endpoints.",
+      "missing": "No further reconstruction needed for exclusion.",
+      "repository": "Find Edges in Shortest Paths",
+      "platforms": "LeetCode 3123 with endpoints relabeled",
+      "decision": "excluded"
+    },
+    {
+      "company": "Indeed",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/indeed-internship-interview-experience-2022/",
+      "assessment": "IIT Mandi online coding test",
+      "question": "Maximize profit in job scheduling.",
+      "evidence": "First question links the published problem.",
+      "missing": "No further reconstruction needed for exclusion.",
+      "repository": "Maximum Profit in Job Scheduling",
+      "platforms": "LeetCode 1235",
+      "decision": "excluded"
+    },
+    {
+      "company": "LinkedIn",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/linkedin-interview-experience-on-campus-for-sde-internship/",
+      "assessment": "Campus internship OA on HackerRank",
+      "question": "Compute ticket queue completion time.",
+      "evidence": "Q1 specifies one second per ticket and rejoining at the back.",
+      "missing": "No further reconstruction needed for exclusion.",
+      "repository": "Time Needed to Buy Tickets",
+      "platforms": "LeetCode 2073",
+      "decision": "excluded"
+    },
+    {
+      "company": "Intuit",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/intuit-interview-experience-set-13-campus/",
+      "assessment": "Campus online Q1",
+      "question": "Count permutations following graph edges.",
+      "evidence": "Every consecutive pair must have a bidirectional edge.",
+      "missing": "No further reconstruction needed for exclusion.",
+      "repository": "No exact title identified.",
+      "platforms": "GFG count-permutations-so-that-adjacent-elements-are-neighbours-in-given-graph",
+      "decision": "excluded"
+    },
+    {
+      "company": "Intuit",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/intuit-interview-experience-set-13-campus/",
+      "assessment": "Campus online Q2",
+      "question": "Count elements divisible by another.",
+      "evidence": "The example counts 2 and 3 given 1, 2, 3.",
+      "missing": "No further reconstruction needed for exclusion.",
+      "repository": "No exact title identified.",
+      "platforms": "Report links GFG divisibility-check",
+      "decision": "excluded"
+    },
+    {
+      "company": "Intuit",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/intuit-interview-experience-set-13-campus/",
+      "assessment": "Campus online Q3",
+      "question": "Count submatrices with sum divisible by k.",
+      "evidence": "The 2 by 2 example counts five for k=2.",
+      "missing": "No further reconstruction needed for exclusion.",
+      "repository": "No exact title identified.",
+      "platforms": "Report links GFG count-sub-matrices-sum-divisible-k",
+      "decision": "excluded"
+    }
+  ]
+}
