@@ -1,19 +1,5 @@
 {
   "batch": "candidate-placement-reports-batch-12",
-  "description": "Reconstructed online assessment tasks from candidate accounts, without employer confirmation.",
-  "records": [
-    {
-      "id": "OA-CRX-AMAZON-PREFIX-ZEROS",
-      "title": "Maximize Zeros by Decrementing Positive Prefixes",
-      "company": "Amazon",
-      "assessmentType": "India SDE internship online assessment, July 2025 (candidate-reported)",
-      "difficulty": "Medium",
-      "sourceUrl": "https://leetcode.com/discuss/post/6922194/amazon-oa-problems-sde-intern-india-july-61x5/",
-      "sourceType": "candidate_reported_actual_oa",
-      "evidenceNote": "Both July posts describe decrementing every entry of a zero-free prefix by one to maximize the number of zeros. The July 5 post specifies positive integers and allows zero moves. The July 20 post describes a July 16 assessment. Both accounts stand on their own, but independent authorship cannot be confirmed. Numeric bounds and test duration are unspecified. Difficulty and topics are editorial.",
-      "verificationStatus": "verified",
-      "durationMinutes": null,
-      "statement": "Reconstructed from the candidate report. Start with an array of positive integers. In each move, select a nonempty prefix whose entries are all positive and subtract one from each selected entry. What is the largest number of zero entries attainable after any number of moves, including none? Topics: Arrays, greedy algorithms."
-    }
-  ]
+  "description": "No published records. The only previously verified candidate question was withdrawn because its question text is publicly posted on LeetCode Discuss, which violates the strict public-coding-platform exclusion rule.",
+  "records": []
 }
