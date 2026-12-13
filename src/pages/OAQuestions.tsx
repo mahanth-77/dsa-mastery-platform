@@ -51,6 +51,9 @@ const allRecords: OAQuestion[] = [
   ...Object.values(candidatePlacementBatches).flatMap((batch) => batch.records),
 ];
 
+const records = allRecords.filter(item => item.verificationStatus === 'verified');
+const pendingCount = allRecords.filter(item => item.verificationStatus === 'pending_review').length;
+
 export default function OAQuestions() {
   const [searchParams] = useSearchParams();
   const [query, setQuery] = useState(() => searchParams.get('search') || '');
@@ -59,7 +62,6 @@ export default function OAQuestions() {
   const [type, setType] = useState('all');
   const [source, setSource] = useState('all');
   const [platform, setPlatform] = useState<SourcePlatform | 'all'>('all');
-  const records = allRecords;
 
   const companyCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -73,7 +75,6 @@ export default function OAQuestions() {
   const verifiedCount = records.filter((item) => item.sourceType === 'company_verified' && item.verificationStatus === 'verified').length;
   const candidateReportedCount = records.filter((item) => item.sourceType === 'candidate_reported_actual_oa').length;
   const practiceCount = records.filter((item) => item.sourceType === 'oa_style_practice').length;
-  const pendingCount = records.filter((item) => item.verificationStatus === 'pending_review').length;
   const leetcodeRecords = records.filter((item) => item.assessmentType === 'LeetCode company-tagged practice');
   const leetcodeUniqueQuestions = new Set(leetcodeRecords.map((item) => item.sourceUrl.split('/problems/')[1]?.split('/')[0]).filter(Boolean)).size;
   const platformCounts = useMemo(() => {
@@ -114,17 +115,17 @@ export default function OAQuestions() {
       </header>
 
       <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="rounded-xl border border-border bg-surface-1/60 p-3 space-y-1"><p className="text-[10px] font-mono uppercase tracking-wider text-text-tertiary" >Total Records</p><p className="text-xl font-bold text-text-primary font-mono">{records.length}</p><p className="text-[10px] text-text-quaternary">Company-question associations and individual questions</p></div>
+        <div className="rounded-xl border border-border bg-surface-1/60 p-3 space-y-1"><p className="text-[10px] font-mono uppercase tracking-wider text-text-tertiary" >Published Records</p><p className="text-xl font-bold text-text-primary font-mono">{records.length}</p><p className="text-[10px] text-text-quaternary">Company-question associations and individual questions</p></div>
         <div className="rounded-xl border border-border bg-surface-1/60 p-3 space-y-1"><p className="text-[10px] font-mono uppercase tracking-wider text-text-tertiary">Companies</p><p className="text-xl font-bold text-text-primary font-mono">{companies.length}</p><p className="text-[10px] text-text-quaternary">With company associations</p></div>
         <div className="rounded-xl border border-success/20 bg-success/5 p-3 space-y-1"><p className="text-[10px] font-mono uppercase tracking-wider text-success">Company Verified</p><p className="text-xl font-bold text-success font-mono">{verifiedCount}</p><p className="text-[10px] text-success/70">Verified company attribution</p></div>
         <div className="rounded-xl border border-accent/20 bg-accent/5 p-3 space-y-1"><p className="text-[10px] font-mono uppercase tracking-wider text-accent">Candidate-reported OA</p><p className="text-xl font-bold text-accent font-mono">{candidateReportedCount}</p><p className="text-[10px] text-accent/70">Community evidence, not employer-published</p></div>
         <div className="rounded-xl border border-border-hover bg-surface-2/60 p-3 space-y-1"><p className="text-[10px] font-mono uppercase tracking-wider text-text-secondary">OA-Style Practice</p><p className="text-xl font-bold text-text-secondary font-mono">{practiceCount}</p><p className="text-[10px] text-text-secondary">Not claimed as actual OAs</p></div>
-        <div className="rounded-xl border border-warning/20 bg-warning/5 p-3 space-y-1"><p className="text-[10px] font-mono uppercase tracking-wider text-warning">Pending Review</p><p className="text-xl font-bold text-warning font-mono">{pendingCount}</p><p className="text-[10px] text-warning/70">Awaiting evidence review</p></div>
+        <div className="rounded-xl border border-warning/20 bg-warning/5 p-3 space-y-1"><p className="text-[10px] font-mono uppercase tracking-wider text-warning">Pending Review</p><p className="text-xl font-bold text-warning font-mono">{pendingCount}</p><p className="text-[10px] text-warning/70">Excluded from published records</p></div>
       </section>
 
       <div className="rounded-xl border border-border bg-surface-1/40 p-4 flex gap-3 text-xs leading-relaxed text-text-secondary">
         <ShieldCheck className="h-5 w-5 shrink-0 text-accent mt-0.5" />
-        <div className="space-y-1"><p className="text-sm font-semibold text-text-primary">Evidence-first question labels</p><p>Candidate-reported records are linked to public placement repositories and cohort references where available; this is not the same as employer-published confirmation. Questions without a campus or year tag remain pending review. LeetCode company tags and HackerRank preparation-kit problems are practice evidence only, not proof of actual employer OA use. Sponsored contests are not counted as hiring OAs.</p></div>
+        <div className="space-y-1"><p className="text-sm font-semibold text-text-primary">Evidence-first question labels</p><p>Candidate-reported records are linked to public placement repositories and cohort references where available; this is not the same as employer-published confirmation. Questions awaiting evidence review are excluded from these results. LeetCode company tags and HackerRank preparation-kit problems are practice evidence only, not proof of actual employer OA use. Sponsored contests are not counted as hiring OAs.</p></div>
       </div>
 
       <section className="space-y-3">

@@ -1,0 +1,74 @@
+{
+  "scope": "Three firsthand assessment reports. Only verified tasks enter the catalogue. Anonymous reports do not establish employer confirmation.",
+  "repository": "Reviewed related titles and statements in main 98d0f9e, scenarios, curriculum and proposed batches 08 through 11.",
+  "platformCoverage": "Targeted web comparisons only. Interview preparation sites may reproduce these assessments, including a Dynamic Difference Pairs listing on CodeGround. Verification concerns candidate evidence and catalogue distinctness, not global exclusivity.",
+  "candidates": [
+    {
+      "company": "Amazon",
+      "sourceUrl": "https://leetcode.com/discuss/post/6922194/amazon-oa-problems-sde-intern-india-july-61x5/",
+      "assessment": "India SDE internship online assessment, July 2025",
+      "question": "Start with an array of positive integers. In each move, select a nonempty prefix whose entries are all positive and subtract one from each selected entry. What is the largest number of zero entries attainable after any number of moves, including none?",
+      "evidence": "Problem 1 forbids selecting a prefix once it contains a zero. A second intern account describes the same restriction.",
+      "missing": "Numeric bounds and test duration are unspecified.",
+      "decision": "verified",
+      "id": "OA-CRX-AMAZON-PREFIX-ZEROS",
+      "corroboration": "https://leetcode.com/discuss/post/6980238/"
+    },
+    {
+      "company": "Amazon",
+      "sourceUrl": "https://leetcode.com/discuss/post/7107792/",
+      "assessment": "SDE 1 online assessment reported in August 2025",
+      "question": "A binary grid marks delivery centers with 1 and houses with 0. You may turn at most one house into a center. The distance between cells is the larger of their absolute row and column differences. Minimize the greatest distance from any remaining house to its closest center.",
+      "evidence": "Problem 2 specifies Chebyshev distance and an optional single conversion. This differs from Manhattan-distance coverage.",
+      "missing": "The report does not define the maximum over an empty set of houses.",
+      "decision": "verified",
+      "id": "OA-CRX-AMAZON-GRID-COVERAGE"
+    },
+    {
+      "company": "Uber",
+      "sourceUrl": "https://leetcode.com/discuss/post/6397193/",
+      "assessment": "India SDE 2 online assessment reported in February 2025",
+      "question": "An initially empty list receives a sequence of updates. +X adds an occurrence of X and -X removes its first occurrence. Given a fixed integer D, return the number of index pairs i < j satisfying |a[i] - a[j]| = D after each update, in order.",
+      "evidence": "Question 4 requires a running count after insertions and removals, unlike the static pair-count problem. The 70 minutes cover all four questions.",
+      "missing": "The report does not specify invalid removals. Assume each removal is valid and count separate occurrences by index.",
+      "decision": "verified",
+      "id": "OA-CRX-UBER-DYNAMIC-DIFFERENCE"
+    },
+    {
+      "company": "Amazon",
+      "sourceUrl": "https://leetcode.com/discuss/post/6922194/amazon-oa-problems-sde-intern-india-july-61x5/",
+      "assessment": "India SDE internship online assessment, July 2025",
+      "question": "Balance bins by transferring one item from a fullest bin to a least full bin.",
+      "evidence": "Problem 2 targets a spread of at most one.",
+      "missing": "Same minimum transfer objective as AtCoder ABC313 C.",
+      "decision": "excluded"
+    },
+    {
+      "company": "Amazon",
+      "sourceUrl": "https://leetcode.com/discuss/post/7107792/",
+      "assessment": "SDE 1 online assessment reported in August 2025",
+      "question": "Clear a binary array by paying the current sum of a length-k window to zero one entry.",
+      "evidence": "Problem 1 states a single conversion but its first worked example clears two entries in one step.",
+      "missing": "Resolve the conflicting walkthrough before publication. FastPrep also lists this task.",
+      "decision": "pending_review"
+    },
+    {
+      "company": "Uber",
+      "sourceUrl": "https://leetcode.com/discuss/post/6397193/",
+      "assessment": "India SDE 2 online assessment reported in February 2025",
+      "question": "Find the wait until the next train.",
+      "evidence": "Question 2 returns zero if no later train exists.",
+      "missing": "Equality and time format are unclear. CodeGround lists Next Train Wait.",
+      "decision": "excluded"
+    },
+    {
+      "company": "Uber",
+      "sourceUrl": "https://leetcode.com/discuss/post/6397193/",
+      "assessment": "India SDE 2 online assessment reported in February 2025",
+      "question": "Sum every third entry in spiral order.",
+      "evidence": "Question 3 refers to indices divisible by three.",
+      "missing": "Index origin and spiral orientation are unspecified.",
+      "decision": "pending_review"
+    }
+  ]
+}
