@@ -10,6 +10,11 @@ import candidateTcs from '../data/oa-ques/candidate-tcs-pyqs.json';
 const leetcodeBatches = import.meta.glob('../data/oa-ques/leetcode-batches/*.json', { eager: true, import: 'default' }) as Record<string, { records: any[] }>;
 const candidatePlacementBatches = import.meta.glob('../data/oa-ques/candidate-placement-reports-batch-*.json', { eager: true, import: 'default' }) as Record<string, { records: any[] }>;
 
+// Keep the audited totals through batch 07 fixed while independently reviewed batches coexist.
+const laterReports = Object.entries(candidatePlacementBatches)
+  .filter(([path]) => Number(path.match(/batch-(\d+)\.json$/)?.[1]) > 7)
+  .flatMap(([, batch]) => batch.records);
+
 const expandedRecords = [
   ...oaCatalogue.records,
   ...Object.values(leetcodeBatches).flatMap((batch) => batch.records),
@@ -70,11 +75,11 @@ describe('VERTEX OA Ques company tags and counts', () => {
   it('imports the audited source batches with explicit evidence classifications', () => {
     expect(oaCatalogue.catalogue).toBe('VERTEX OA Questions');
     expect(oaCatalogue.records).toHaveLength(2531);
-    expect(expandedRecords).toHaveLength(6302);
+    expect(expandedRecords).toHaveLength(6302 + laterReports.length);
     expect(new Set(expandedRecords.map((item: any) => item.id)).size).toBe(expandedRecords.length);
-    expect(expandedRecords.filter((item: any) => item.sourceType === 'candidate_reported_actual_oa')).toHaveLength(272);
+    expect(expandedRecords.filter((item: any) => item.sourceType === 'candidate_reported_actual_oa')).toHaveLength(272 + laterReports.length);
     expect(candidateTcs.records).toHaveLength(66);
-    expect(Object.values(candidatePlacementBatches).reduce((n, batch) => n + batch.records.length, 0)).toBe(143);
+    expect(Object.values(candidatePlacementBatches).reduce((n, batch) => n + batch.records.length, 0)).toBe(143 + laterReports.length);
     const requestedResearchLeads = candidatePlacementBatches['../data/oa-ques/candidate-placement-reports-batch-06.json']?.records || [];
     expect(requestedResearchLeads).toHaveLength(2);
     expect(requestedResearchLeads.every((item: any) => item.sourceType === 'oa_style_practice' && item.verificationStatus === 'pending_review')).toBe(true);
@@ -112,6 +117,26 @@ describe('VERTEX OA Ques company tags and counts', () => {
     })));
     const duplicateLeetCodeSlugs = expandedRecords.filter((item: any) => item.assessmentType === 'LeetCode company-tagged practice' && curriculumSlugs.has((item.sourceUrl.split('/problems/')[1] || '').split('/')[0].toLowerCase()));
     expect(duplicateLeetCodeSlugs).toEqual([]);
+  });
+
+  it('keeps batch 09 attributed and distinct across all question collections', () => {
+    const batch = candidatePlacementBatches['../data/oa-ques/candidate-placement-reports-batch-09.json'].records;
+    expect(batch.map(item => item.company).sort()).toEqual(['MakeMyTrip', 'Microsoft', 'Sprinklr']);
+    const scenarios = import.meta.glob('../data/scenario-catalogue/*.json', { eager: true, import: 'default' }) as Record<string, { records: any[] }>;
+    const all = [
+      ...expandedRecords,
+      ...Object.values(scenarios).flatMap(file => file.records),
+      ...curriculum.patterns.flatMap(pattern => pattern.variations.flatMap(variation => variation.problems))
+    ];
+    for (const item of batch) {
+      expect(item.sourceType).toBe('candidate_reported_actual_oa');
+      expect(item.verificationStatus).toBe('verified');
+      expect(new URL(item.sourceUrl).protocol).toBe('https:');
+      expect(item.statement).toContain('Reconstructed from the candidate report.');
+      expect(item.evidenceNote).toBeTruthy();
+      expect(all.filter(other => other.id === item.id)).toHaveLength(1);
+      expect(all.filter(other => normalize(other.title) === normalize(item.title))).toHaveLength(1);
+    }
   });
 
   it('keeps records without cohort evidence pending review', () => {

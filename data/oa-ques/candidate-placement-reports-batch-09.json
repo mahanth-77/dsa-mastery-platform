@@ -1,0 +1,45 @@
+{
+  "batch": "candidate-placement-reports-batch-09",
+  "description": "Reconstructed candidate reports from an on-campus assessment and two IIT Delhi placement tests. Links point to the original accounts.",
+  "records": [
+    {
+      "id": "OA-CRX-MAKEMYTRIP-ASCENDING-SUCCESSIONS",
+      "title": "Count Permutations Without Ascending Successions",
+      "company": "MakeMyTrip",
+      "assessmentType": "MakeMyTrip on-campus online coding round, second task (candidate-reported)",
+      "difficulty": "Hard",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/makemytrip-interview-experience-on-campus/",
+      "sourceType": "candidate_reported_actual_oa",
+      "evidenceNote": "The 100-point task forbids a directed adjacency. The examples confirm that a descending consecutive pair is legal. The report gives no size limit or modulus and lists different durations for different sets. Difficulty and topics are editorial. No equivalent found in the repository or platform sources checked.",
+      "verificationStatus": "verified",
+      "durationMinutes": null,
+      "statement": "Reconstructed from the candidate report. Given N, count the permutations of 1 through N in which no value x is immediately followed by x + 1. The reverse order is allowed. Return the count. For N = 3 the report gives 3 valid permutations, [1, 3, 2], [3, 2, 1] and [2, 1, 3]. Topics: Combinatorics, inclusion-exclusion."
+    },
+    {
+      "id": "OA-CRX-MICROSOFT-GROUP-SORT",
+      "title": "Sort Fixed-Length Blocks by Their Concatenated Numbers",
+      "company": "Microsoft",
+      "assessmentType": "Microsoft IIT Delhi placement test, CoCubes coding section (candidate-reported)",
+      "difficulty": "Medium",
+      "sourceUrl": "https://github.com/hthuwal/iitd-placements-experience/blob/5ddaa6e5478148762ce76f3327ead002029917d5/Microsoft/Readme.md",
+      "sourceType": "candidate_reported_actual_oa",
+      "evidenceNote": "The candidate names this task K group sort and states that each key fits in an integer. The report specifies no secondary ordering for equal keys. The 90 minutes cover the common coding test. Difficulty and topics are editorial. No equivalent found in the repository or platform sources checked.",
+      "verificationStatus": "verified",
+      "durationMinutes": 90,
+      "statement": "Reconstructed from the candidate report. Given an array of n numbers and a block size k dividing n, split the array into consecutive blocks of k elements. Concatenate the decimal representations within each block and interpret the result as an integer. Sort the blocks by that number in ascending order, then flatten them without changing the elements inside a block. Return the resulting array. For [1, 23, 4, 3, 8, 9] and k = 2, the keys are 123, 43 and 89. The reported output is [4, 3, 8, 9, 1, 23]. Topics: Arrays, sorting, strings."
+    },
+    {
+      "id": "OA-CRX-SPRINKLR-EXACT-FRUIT-ENERGY",
+      "title": "Minimum Cost for an Exact Fruit Energy Target",
+      "company": "Sprinklr",
+      "assessmentType": "Sprinklr IIT Delhi online round, fourth coding task (candidate-reported)",
+      "difficulty": "Medium",
+      "sourceUrl": "https://github.com/hthuwal/iitd-placements-experience/blob/5ddaa6e5478148762ce76f3327ead002029917d5/Sprinklr/Readme.md",
+      "sourceType": "candidate_reported_actual_oa",
+      "evidenceNote": "The candidate explicitly gives the equation 2a + 3b + 5c = S and the stock limits. The report provides no numeric bounds or return convention for infeasible targets. Difficulty and topics are editorial. No equivalent found in the repository or platform sources checked.",
+      "verificationStatus": "verified",
+      "durationMinutes": 120,
+      "statement": "Reconstructed from the candidate report. Three kinds of fruit supply 2, 3 and 5 energy units per piece, respectively. Given three available quantities, three per-piece prices and a target S, choose whole pieces within the available quantities to obtain exactly S energy at minimum total cost. Return the minimum cost. With quantities [2, 2, 1], prices [5, 5, 20] and S = 10, the reported answer is 20, buying two pieces of each of the first two kinds. Topics: Bounded knapsack, integer optimization."
+    }
+  ]
+}
