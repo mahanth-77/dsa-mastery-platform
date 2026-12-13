@@ -70,11 +70,11 @@ describe('VERTEX OA Ques company tags and counts', () => {
   it('imports the audited source batches with explicit evidence classifications', () => {
     expect(oaCatalogue.catalogue).toBe('VERTEX OA Questions');
     expect(oaCatalogue.records).toHaveLength(2531);
-    expect(expandedRecords).toHaveLength(6302);
+    expect(expandedRecords).toHaveLength(6306);
     expect(new Set(expandedRecords.map((item: any) => item.id)).size).toBe(expandedRecords.length);
-    expect(expandedRecords.filter((item: any) => item.sourceType === 'candidate_reported_actual_oa')).toHaveLength(272);
+    expect(expandedRecords.filter((item: any) => item.sourceType === 'candidate_reported_actual_oa')).toHaveLength(276);
     expect(candidateTcs.records).toHaveLength(66);
-    expect(Object.values(candidatePlacementBatches).reduce((n, batch) => n + batch.records.length, 0)).toBe(143);
+    expect(Object.values(candidatePlacementBatches).reduce((n, batch) => n + batch.records.length, 0)).toBe(147);
     const requestedResearchLeads = candidatePlacementBatches['../data/oa-ques/candidate-placement-reports-batch-06.json']?.records || [];
     expect(requestedResearchLeads).toHaveLength(2);
     expect(requestedResearchLeads.every((item: any) => item.sourceType === 'oa_style_practice' && item.verificationStatus === 'pending_review')).toBe(true);
@@ -98,6 +98,20 @@ describe('VERTEX OA Ques company tags and counts', () => {
     expect(expandedRecords.filter((item: any) => item.sourceType === 'oa_style_practice')).toHaveLength(6030);
     expect(oaCatalogue.records.filter((item: any) => item.sourceType === 'candidate_reported_actual_oa').every((item: any) => item.sourceUrl.startsWith('https://github.com/mrsac7/placement-resources/'))).toBe(true);
     expect(new Set(oaCatalogue.records.map((item: any) => item.id)).size).toBe(oaCatalogue.records.length);
+  });
+
+  it('links each batch 08 reconstruction to a distinct candidate report', () => {
+    const batch = candidatePlacementBatches['../data/oa-ques/candidate-placement-reports-batch-08.json'].records;
+    expect(batch.map(item => item.company).sort()).toEqual(['BrowserStack', 'Cloudera', 'Nutanix', 'Tesco']);
+    expect(new Set(batch.map(item => item.sourceUrl)).size).toBe(batch.length);
+    for (const item of batch) {
+      expect(item.sourceType).toBe('candidate_reported_actual_oa');
+      expect(item.verificationStatus).toBe('verified');
+      expect(new URL(item.sourceUrl).pathname).toMatch(/^\/interview-experiences\//);
+      expect(item.statement).toContain('Reconstructed from the candidate report');
+      expect(item.statement).toContain('Topics:');
+      expect(item.evidenceNote).toBeTruthy();
+    }
   });
 
   it('does not import exact-title duplicates already in the DSA curriculum', () => {

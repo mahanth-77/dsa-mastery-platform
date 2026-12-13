@@ -1,0 +1,58 @@
+{
+  "batch": "candidate-placement-reports-batch-08",
+  "description": "Candidate reports with reconstructed statements. Links point to the original experiences. Verification covers the reports, not employer confirmation.",
+  "records": [
+    {
+      "id": "OA-CRX-TESCO-FARM-ENERGY",
+      "title": "Collect Apples or Drink Milk",
+      "company": "Tesco",
+      "assessmentType": "Tesco Bengaluru online coding test (candidate-reported)",
+      "difficulty": "Medium",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/tesco-bengaluru-interview-experience-set-1-online-coding-test/",
+      "sourceType": "candidate_reported_actual_oa",
+      "evidenceNote": "Question 1 of 2. The sample supports taking the action at the farm entered with the last energy unit. No numeric bounds reported. Difficulty and topics are editorial. No equivalent found in the repository or platform sources checked.",
+      "verificationStatus": "verified",
+      "durationMinutes": 120,
+      "statement": "Reconstructed from the candidate report. Visit farms in order, starting with P units of energy. Entering a farm costs one unit. At farm i, either take a[i] apples or drink the milk to gain m[i] energy. After that choice, you need positive energy to visit the next farm. Maximize the apples collected. Input starts with T cases. Each gives N and P, then N milk values and N apple counts. Output the maximum for each case on its own line. Reported sample input (slashes separate lines): 2 / 5 1 / 5 4 3 2 1 / 5 4 3 2 1 / 5 1 / 3 0 0 1 2 / 4 5 1 10 20. Output: 10 / 6. Topics: Dynamic programming, resource allocation."
+    },
+    {
+      "id": "OA-CRX-BROWSERSTACK-HTTP-HEADERS",
+      "title": "Classify HTTP Headers and Extract Message Fields",
+      "company": "BrowserStack",
+      "assessmentType": "BrowserStack online coding test (candidate-reported)",
+      "difficulty": "Easy",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/browserstack-interview-set-7-online-coding-questions/",
+      "sourceType": "candidate_reported_actual_oa",
+      "evidenceNote": "Question 2 of 3. The report gives a request example and lists the response fields. It does not specify handling for malformed input or missing response fields. Difficulty and topics are editorial. No equivalent found in the repository or platform sources checked.",
+      "verificationStatus": "verified",
+      "durationMinutes": 180,
+      "statement": "Reconstructed from the candidate report. Read one HTTP header block. Print request or response according to the message type. For a request, also print the Accept-Language value if present and the requested resource. For a response, print the status code and the Content-Type value. Reported sample input (slashes between spaces separate lines): GET /index.html HTTP/1.1 / Host: www.browserstack.com. Output fields: request /index.html. Limits per file: 5 seconds, 256 MB memory, 1024 KB source. Topics: Strings, parsing."
+    },
+    {
+      "id": "OA-CRX-CLOUDERA-TWO-COLUMN-PAGES",
+      "title": "Reformat Text in Two Columns",
+      "company": "Cloudera",
+      "assessmentType": "Cloudera campus online test for FTE and internship (candidate-reported)",
+      "difficulty": "Medium",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/cloudera-interview-experience-on-campus/",
+      "sourceType": "candidate_reported_actual_oa",
+      "evidenceNote": "The report lists three coding tasks and a database question. It gives 40 as an example width and leaves partial final pages and oversized words unspecified. Difficulty and topics are editorial. No equivalent found in the repository or platform sources checked.",
+      "verificationStatus": "verified",
+      "durationMinutes": null,
+      "statement": "Reconstructed from the candidate report. Given text, column width n and page height m, output pages of two columns separated by four spaces. In reading order, pack as many whole words as fit within n characters on each line. Never split a word. Place the first half of each page’s text in the left column and the second half in the right. Print m rows per page and mark a new page with four consecutive blank lines. Topics: Greedy, strings, simulation."
+    },
+    {
+      "id": "OA-CRX-NUTANIX-ALTERNATING-ROADS",
+      "title": "Worst-Case Arrival With Alternating Road Choices",
+      "company": "Nutanix",
+      "assessmentType": "Nutanix campus online round (candidate-reported)",
+      "difficulty": "Hard",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/nutanix-interview-experience-on-campus/",
+      "sourceType": "candidate_reported_actual_oa",
+      "evidenceNote": "Question 2 of 2. Both moves belong to one minute. This reconstruction takes the worst case over all legal choices, including shortest-path ties. The report gives no tie rule or graph bounds for this task. Difficulty and topics are editorial. No equivalent found in the repository or platform sources checked.",
+      "verificationStatus": "verified",
+      "durationMinutes": 90,
+      "statement": "Reconstructed from the candidate report. Given an undirected road graph, a source and a destination, find the worst-case arrival time in minutes. Each minute, take one edge along a shortest path to the destination. Stop if you reach it. Otherwise take a second edge chosen at random, excluding the road just used, then repeat. Output −1 if arrival cannot be guaranteed. Topics: Graphs, breadth-first search, cycle detection."
+    }
+  ]
+}
