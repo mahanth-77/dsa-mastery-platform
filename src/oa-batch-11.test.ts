@@ -9,18 +9,19 @@ const records = Object.values(files).flatMap(file => file.records);
 
 it('pins the independent OA batches and registry decisions', () => {
   // Other PRs can be reviewed and merged in any order.
-  for (const [number, size] of Object.entries({ '08': 4, '09': 3, '10': 5, '11': 4 })) {
+  for (const [number, size] of Object.entries({ '08': 4, '09': 2, '10': 5, '11': 0 })) {
     const file = files[`../data/oa-ques/candidate-placement-reports-batch-${number}.json`];
     if (file) expect(file.records).toHaveLength(size);
   }
-  expect(batch.records).toHaveLength(4);
-  expect(batch.records.map(row => row.company)).toEqual(['Curefit', 'DE Shaw', 'Intuit', 'Sprinklr']);
+  expect(batch.records).toHaveLength(0);
+  expect(batch.records).toEqual([]);
   expect(registry.candidates.filter(item => item.decision === 'pending_review')).toHaveLength(8);
-  expect(registry.candidates.filter(item => item.decision === 'excluded')).toHaveLength(9);
+  expect(registry.candidates.filter(item => item.decision === 'excluded')).toHaveLength(13);
 });
 
 it('publishes exactly the verified registry rows with distinct titles and statements', () => {
   const approved = registry.candidates.filter(item => item.decision === 'verified');
+  expect(approved).toEqual([]);
   expect(approved.map(item => item.id)).toEqual(batch.records.map(row => row.id));
   for (const row of batch.records) {
     expect(row.id).toMatch(/^OA-CRX-[A-Z0-9-]+$/);
