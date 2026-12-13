@@ -142,8 +142,9 @@ describe('VERTEX OA Ques company tags and counts', () => {
 
   it('keeps batch 09 attributed and distinct across all question collections', () => {
     const batch = candidatePlacementBatches['../data/oa-ques/candidate-placement-reports-batch-09.json'].records;
-    expect(batch).toHaveLength(3);
-    expect(batch.map(item => item.company).sort()).toEqual(['MakeMyTrip', 'Microsoft', 'Sprinklr']);
+    expect(batch).toHaveLength(2);
+    expect(batch.map(item => item.company).sort()).toEqual(['Microsoft', 'Sprinklr']);
+    expect(batch.every(item => !item.sourceUrl.includes('geeksforgeeks.org'))).toBe(true);
     const all = [
       ...expandedRecords,
       ...scenarios.records,
