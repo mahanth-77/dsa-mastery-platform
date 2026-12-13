@@ -1,7 +1,7 @@
 {
-  "scope": "Seven tasks from three anonymous candidate reports, plus a second account of the prefix task. Only verified tasks enter the catalogue. Candidate reports do not establish employer confirmation.",
+  "scope": "Seven tasks from three candidate reports, plus a second account of the prefix task. Only tasks meeting both source-quality and public-platform exclusion rules may enter the catalogue. Candidate reports do not establish employer confirmation.",
   "repository": "Reviewed related titles and statements in main 98d0f9e, scenarios, curriculum and proposed batches 08 through 11.",
-  "platformCoverage": "Targeted web comparisons only. Interview preparation sites may reproduce these assessments, including a Dynamic Difference Pairs listing on CodeGround. Verification concerns candidate evidence and catalogue distinctness, not global exclusivity.",
+  "platformCoverage": "Targeted comparisons only; a negative search result is not proof of global uniqueness. Any question publicly available as a problem on a public coding platform is excluded, even when candidate-reported as a company OA.",
   "candidates": [
     {
       "company": "Amazon",
@@ -10,9 +10,10 @@
       "question": "Start with an array of positive integers. In each move, select a nonempty prefix whose entries are all positive and subtract one from each selected entry. What is the largest number of zero entries attainable after any number of moves, including none?",
       "evidence": "Both July posts describe decrementing every entry of a zero-free prefix by one to maximize the number of zeros. The July 5 post specifies positive integers and allows zero moves. The July 20 post describes a July 16 assessment. Both accounts stand on their own, but independent authorship cannot be confirmed.",
       "missing": "Numeric bounds and test duration are unspecified.",
-      "decision": "verified",
+      "decision": "excluded",
       "id": "OA-CRX-AMAZON-PREFIX-ZEROS",
-      "corroboration": "https://leetcode.com/discuss/post/6980238/"
+      "corroboration": "https://leetcode.com/discuss/post/6980238/",
+      "exclusionReason": "The question text is publicly posted on LeetCode Discuss. Under the user's strict rule, questions publicly available on a public coding platform are not eligible for this catalogue."
     },
     {
       "company": "Amazon",
@@ -42,7 +43,8 @@
       "question": "Balance bins by transferring one item from a fullest bin to a least full bin.",
       "evidence": "Problem 2 targets a spread of at most one.",
       "missing": "Same minimum transfer objective as AtCoder ABC313 C.",
-      "decision": "excluded"
+      "decision": "excluded",
+      "exclusionReason": "Equivalent to AtCoder ABC313 C."
     },
     {
       "company": "Amazon",
@@ -60,7 +62,8 @@
       "question": "Find the wait until the next train.",
       "evidence": "Question 2 returns zero if no later train exists.",
       "missing": "Equality and time format are unclear. CodeGround lists Next Train Wait.",
-      "decision": "excluded"
+      "decision": "excluded",
+      "exclusionReason": "Equivalent to a publicly listed CodeGround problem and underspecified."
     },
     {
       "company": "Uber",
