@@ -10,36 +10,10 @@
       "difficulty": "Medium",
       "sourceUrl": "https://leetcode.com/discuss/post/6922194/amazon-oa-problems-sde-intern-india-july-61x5/",
       "sourceType": "candidate_reported_actual_oa",
-      "evidenceNote": "Problem 1 forbids selecting a prefix once it contains a zero. A second intern account describes the same restriction. Numeric bounds and test duration are unspecified. Difficulty and topics are editorial.",
+      "evidenceNote": "Both July posts describe decrementing every entry of a zero-free prefix by one to maximize the number of zeros. The July 5 post specifies positive integers and allows zero moves. The July 20 post describes a July 16 assessment. Both accounts stand on their own, but independent authorship cannot be confirmed. Numeric bounds and test duration are unspecified. Difficulty and topics are editorial.",
       "verificationStatus": "verified",
       "durationMinutes": null,
       "statement": "Reconstructed from the candidate report. Start with an array of positive integers. In each move, select a nonempty prefix whose entries are all positive and subtract one from each selected entry. What is the largest number of zero entries attainable after any number of moves, including none? Topics: Arrays, greedy algorithms."
-    },
-    {
-      "id": "OA-CRX-AMAZON-GRID-COVERAGE",
-      "title": "Minimize Chebyshev Distance With One Extra Delivery Center",
-      "company": "Amazon",
-      "assessmentType": "SDE 1 online assessment reported in August 2025 (candidate-reported)",
-      "difficulty": "Hard",
-      "sourceUrl": "https://leetcode.com/discuss/post/7107792/",
-      "sourceType": "candidate_reported_actual_oa",
-      "evidenceNote": "Problem 2 specifies Chebyshev distance and an optional single conversion. This differs from Manhattan-distance coverage. The report does not define the maximum over an empty set of houses. Difficulty and topics are editorial.",
-      "verificationStatus": "verified",
-      "durationMinutes": null,
-      "statement": "Reconstructed from the candidate report. A binary grid marks delivery centers with 1 and houses with 0. You may turn at most one house into a center. The distance between cells is the larger of their absolute row and column differences. Minimize the greatest distance from any remaining house to its closest center. Topics: Multi-source BFS, binary search, geometry."
-    },
-    {
-      "id": "OA-CRX-UBER-DYNAMIC-DIFFERENCE",
-      "title": "Count Fixed-Difference Pairs After Each List Update",
-      "company": "Uber",
-      "assessmentType": "India SDE 2 online assessment reported in February 2025 (candidate-reported)",
-      "difficulty": "Medium",
-      "sourceUrl": "https://leetcode.com/discuss/post/6397193/",
-      "sourceType": "candidate_reported_actual_oa",
-      "evidenceNote": "Question 4 requires a running count after insertions and removals, unlike the static pair-count problem. The 70 minutes cover all four questions. The report does not specify invalid removals. Assume each removal is valid and count separate occurrences by index. Difficulty and topics are editorial.",
-      "verificationStatus": "verified",
-      "durationMinutes": 70,
-      "statement": "Reconstructed from the candidate report. An initially empty list receives a sequence of updates. +X adds an occurrence of X and -X removes its first occurrence. Given a fixed integer D, return the number of index pairs i < j satisfying |a[i] - a[j]| = D after each update, in order. Topics: Hash tables, frequency counting."
     }
   ]
 }

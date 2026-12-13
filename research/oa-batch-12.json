@@ -1,5 +1,5 @@
 {
-  "scope": "Three firsthand assessment reports. Only verified tasks enter the catalogue. Anonymous reports do not establish employer confirmation.",
+  "scope": "Seven tasks from three anonymous candidate reports, plus a second account of the prefix task. Only verified tasks enter the catalogue. Candidate reports do not establish employer confirmation.",
   "repository": "Reviewed related titles and statements in main 98d0f9e, scenarios, curriculum and proposed batches 08 through 11.",
   "platformCoverage": "Targeted web comparisons only. Interview preparation sites may reproduce these assessments, including a Dynamic Difference Pairs listing on CodeGround. Verification concerns candidate evidence and catalogue distinctness, not global exclusivity.",
   "candidates": [
@@ -8,7 +8,7 @@
       "sourceUrl": "https://leetcode.com/discuss/post/6922194/amazon-oa-problems-sde-intern-india-july-61x5/",
       "assessment": "India SDE internship online assessment, July 2025",
       "question": "Start with an array of positive integers. In each move, select a nonempty prefix whose entries are all positive and subtract one from each selected entry. What is the largest number of zero entries attainable after any number of moves, including none?",
-      "evidence": "Problem 1 forbids selecting a prefix once it contains a zero. A second intern account describes the same restriction.",
+      "evidence": "Both July posts describe decrementing every entry of a zero-free prefix by one to maximize the number of zeros. The July 5 post specifies positive integers and allows zero moves. The July 20 post describes a July 16 assessment. Both accounts stand on their own, but independent authorship cannot be confirmed.",
       "missing": "Numeric bounds and test duration are unspecified.",
       "decision": "verified",
       "id": "OA-CRX-AMAZON-PREFIX-ZEROS",
@@ -20,18 +20,19 @@
       "assessment": "SDE 1 online assessment reported in August 2025",
       "question": "A binary grid marks delivery centers with 1 and houses with 0. You may turn at most one house into a center. The distance between cells is the larger of their absolute row and column differences. Minimize the greatest distance from any remaining house to its closest center.",
       "evidence": "Problem 2 specifies Chebyshev distance and an optional single conversion. This differs from Manhattan-distance coverage.",
-      "missing": "The report does not define the maximum over an empty set of houses.",
-      "decision": "verified",
-      "id": "OA-CRX-AMAZON-GRID-COVERAGE"
+      "missing": "The candidate does not specify the result when no houses remain. A practice reconstruction supplies a convention without confirming the assessment rule.",
+      "decision": "pending_review",
+      "id": "OA-CRX-AMAZON-GRID-COVERAGE",
+      "practiceReference": "https://prachub.com/coding-questions/minimize-delivery-grid-inconvenience"
     },
     {
       "company": "Uber",
       "sourceUrl": "https://leetcode.com/discuss/post/6397193/",
       "assessment": "India SDE 2 online assessment reported in February 2025",
-      "question": "An initially empty list receives a sequence of updates. +X adds an occurrence of X and -X removes its first occurrence. Given a fixed integer D, return the number of index pairs i < j satisfying |a[i] - a[j]| = D after each update, in order.",
+      "question": "Start with an empty list. +X adds X and -X removes the first occurrence of X. After each update, report the number of pairs whose absolute difference equals the given limit. Return the counts in update order.",
       "evidence": "Question 4 requires a running count after insertions and removals, unlike the static pair-count problem. The 70 minutes cover all four questions.",
-      "missing": "The report does not specify invalid removals. Assume each removal is valid and count separate occurrences by index.",
-      "decision": "verified",
+      "missing": "The report neither guarantees that X is present on removal nor specifies what happens if X is absent. It also does not clarify pair multiplicity for repeated values.",
+      "decision": "pending_review",
       "id": "OA-CRX-UBER-DYNAMIC-DIFFERENCE"
     },
     {
