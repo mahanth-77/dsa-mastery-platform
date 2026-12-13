@@ -1,3 +1,5 @@
+import scenarios from '../data/scenario-catalogue/scenario-catalogue.json';
+import ledger from '../data/scenario-catalogue/kattis-41-statement-evidence-pass-11.json';
 import { describe, expect, it } from 'vitest';
 import oaCatalogue from '../data/oa-ques/oa-ques.json';
 import curriculum from '../dsa_pattern_mastery_tracker.json';
@@ -10,15 +12,25 @@ import candidateTcs from '../data/oa-ques/candidate-tcs-pyqs.json';
 const leetcodeBatches = import.meta.glob('../data/oa-ques/leetcode-batches/*.json', { eager: true, import: 'default' }) as Record<string, { records: any[] }>;
 const candidatePlacementBatches = import.meta.glob('../data/oa-ques/candidate-placement-reports-batch-*.json', { eager: true, import: 'default' }) as Record<string, { records: any[] }>;
 
-const expandedRecords = [
+const placements = (number: string) =>
+  candidatePlacementBatches[`../data/oa-ques/candidate-placement-reports-batch-${number}.json`]?.records;
+const baselineBatches = ['01', '02', '03', '04', '05', '06', '07'];
+const baselinePlacements = baselineBatches.flatMap(number => placements(number));
+
+const commonRecords = [
   ...oaCatalogue.records,
   ...Object.values(leetcodeBatches).flatMap((batch) => batch.records),
   ...hackerRank.records,
   ...hackerRankChallenges.records,
   ...codeforcesSponsored.records,
   ...atCoderSponsored.records,
-  ...candidateTcs.records,
-  ...Object.values(candidatePlacementBatches).flatMap((batch) => batch.records)
+  ...candidateTcs.records
+];
+const baseline = [...commonRecords, ...baselinePlacements];
+
+const expandedRecords = [
+  ...commonRecords,
+  ...Object.values(candidatePlacementBatches).flatMap(batch => batch.records)
 ];
 
 type Record = { id: string; title: string; company: string | null; assessmentType: string };
@@ -46,6 +58,20 @@ describe('VERTEX OA Ques company tags and counts', () => {
     { id: 'OA-003', title: 'Graph Paths', company: 'Microsoft', assessmentType: 'Coding Assessment' },
   ];
 
+  it('pins historical batch sizes and checks IDs across all live collections', () => {
+    expect(baselineBatches.map(number => placements(number).length)).toEqual([22, 13, 37, 66, 2, 2, 1]);
+    const problems = curriculum.patterns.flatMap(pattern =>
+      pattern.variations.flatMap(variation => variation.problems));
+    expect(problems).toHaveLength(941);
+    expect(scenarios.records).toHaveLength(162);
+    const ids = [...expandedRecords, ...problems, ...scenarios.records].map(item => item.id);
+    expect(ids.every(id => typeof id === 'string' && id.trim())).toBe(true);
+    expect(new Set(ids).size).toBe(ids.length);
+    // Evidence rows reference existing scenarios and are not additional questions.
+    expect(ledger.records.map(row => row.id).sort()).toEqual(['SCENARIO-007', 'SCENARIO-029', 'SCENARIO-055']);
+    expect(ledger.records.every(row => scenarios.records.some(item => item.id === row.id))).toBe(true);
+  });
+
   it('counts total questions and unique companies dynamically', () => {
     expect(sample.length).toBe(3);
     expect(summarize(sample)).toEqual([{ company: 'Amazon', count: 2 }, { company: 'Microsoft', count: 1 }]);
@@ -70,11 +96,11 @@ describe('VERTEX OA Ques company tags and counts', () => {
   it('imports the audited source batches with explicit evidence classifications', () => {
     expect(oaCatalogue.catalogue).toBe('VERTEX OA Questions');
     expect(oaCatalogue.records).toHaveLength(2531);
-    expect(expandedRecords).toHaveLength(6302);
+    expect(baseline).toHaveLength(6302);
     expect(new Set(expandedRecords.map((item: any) => item.id)).size).toBe(expandedRecords.length);
-    expect(expandedRecords.filter((item: any) => item.sourceType === 'candidate_reported_actual_oa')).toHaveLength(272);
+    expect(baseline.filter((item: any) => item.sourceType === 'candidate_reported_actual_oa')).toHaveLength(272);
     expect(candidateTcs.records).toHaveLength(66);
-    expect(Object.values(candidatePlacementBatches).reduce((n, batch) => n + batch.records.length, 0)).toBe(143);
+    expect(baselinePlacements).toHaveLength(143);
     const requestedResearchLeads = candidatePlacementBatches['../data/oa-ques/candidate-placement-reports-batch-06.json']?.records || [];
     expect(requestedResearchLeads).toHaveLength(2);
     expect(requestedResearchLeads.every((item: any) => item.sourceType === 'oa_style_practice' && item.verificationStatus === 'pending_review')).toBe(true);
