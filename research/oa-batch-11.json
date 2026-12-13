@@ -1,5 +1,5 @@
 {
-  "scope": "Selected candidate occurrences, not every page screened. Multiple tasks may share a report. Evidence fields paraphrase the cited round. Pending and excluded rows are research only.",
+  "scope": "Selected candidate occurrences, not every page screened. Multiple tasks may share a report. Evidence fields paraphrase the cited round. Pending and excluded rows are research only. Four previously accepted GFG interview-experience-derived candidates were withdrawn; their source pages are retained only as research history, not accepted evidence.",
   "repository": "Main 98d0f9e, curriculum, scenario records, OA catalogue and placement batches 01 through 10 including the three open PRs. Reviewed related titles, operations and output requirements against prior research.",
   "platformCoverage": "Keyword and manual comparisons using LeetCode, AtCoder and Codeforces title indexes, GFG DSA slugs and partial public archives for HackerRank, HackerEarth, CodeChef, SPOJ, InterviewBit and CodeSignal. Coverage varies. Private assessments, translations and differently titled equivalents may be absent. A negative result is not proof of global uniqueness.",
   "candidates": [
@@ -12,8 +12,8 @@
       "missing": "The report gives no alphabet or numeric bounds.",
       "repository": "No match for swaps across rows within a column.",
       "platforms": "No match found. LeetCode 1790 allows one swap inside a string and compares two strings.",
-      "decision": "verified",
-      "id": "OA-CRX-CUREFIT-COLUMN-SWAPS"
+      "decision": "excluded",
+      "exclusionReason": "Withdrawn: GFG interview-experience report is insufficient as standalone source evidence for a complete OA problem statement and constraints."
     },
     {
       "company": "DE Shaw",
@@ -24,8 +24,8 @@
       "missing": "Grid size and value bounds are unspecified.",
       "repository": "Equal Sum Grid Partition I uses a single cut and tests equality. Quadrant Queries tracks points.",
       "platforms": "No match found. LeetCode 3546 and 3548 test two-part equality, with a possible cell discount in the latter.",
-      "decision": "verified",
-      "id": "OA-CRX-DESHAW-FOUR-REGIONS"
+      "decision": "excluded",
+      "exclusionReason": "Withdrawn: GFG interview-experience report is insufficient as standalone source evidence for a complete OA problem statement and constraints."
     },
     {
       "company": "Intuit",
@@ -36,8 +36,8 @@
       "missing": "No alphabet or input limit is stated.",
       "repository": "The curriculum asks for a single longest palindromic substring. Here the output is a sequence of prefix maxima.",
       "platforms": "No match found. LeetCode 5 returns one substring. GFG longest palindromic prefix requires the palindrome to start at the beginning.",
-      "decision": "verified",
-      "id": "OA-CRX-INTUIT-PREFIX-PALINDROMES"
+      "decision": "excluded",
+      "exclusionReason": "Withdrawn: GFG interview-experience report is insufficient as standalone source evidence for a complete OA problem statement and constraints."
     },
     {
       "company": "Sprinklr",
@@ -48,8 +48,8 @@
       "missing": "The report specifies neither the sign of x nor numeric limits.",
       "repository": "SCENARIO-159 counts paths per node. Here the updates have weights and the result is one aggregate after accumulation.",
       "platforms": "No match found. CSES 1136 has unit contributions and returns a vector.",
-      "decision": "verified",
-      "id": "OA-CRX-SPRINKLR-PATH-CHANGE"
+      "decision": "excluded",
+      "exclusionReason": "Withdrawn: GFG interview-experience report is insufficient as standalone source evidence for a complete OA problem statement and constraints."
     },
     {
       "company": "AQR Capital Management",
