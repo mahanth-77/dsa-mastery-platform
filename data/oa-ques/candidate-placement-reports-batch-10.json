@@ -1,0 +1,71 @@
+{
+  "batch": "candidate-placement-reports-batch-10",
+  "description": "Candidate accounts of campus and online coding rounds. Verification applies to the published reports, not employer endorsement.",
+  "records": [
+    {
+      "id": "OA-CRX-ARISTA-CIRCULAR-RUNS",
+      "title": "Collapse Equal Runs Across a Circular List Boundary",
+      "company": "Arista Networks",
+      "assessmentType": "Arista Networks campus internship, first online coding round (candidate-reported)",
+      "difficulty": "Medium",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/arista-networks-interview-set-7-internship/",
+      "sourceType": "candidate_reported_actual_oa",
+      "evidenceNote": "The second coding task explicitly calls out equality across the last-to-first link. The account does not specify which equal node to retain. Difficulty and topics are editorial. No equivalent found in the repository or platform sources checked.",
+      "verificationStatus": "verified",
+      "durationMinutes": null,
+      "statement": "Reconstructed from the candidate report. Given a circular linked list in which duplicates occur consecutively, remove duplicate nodes so that each run of equal values has one representative in the resulting circular list. A run can span the last node and the first node. Topics: Linked lists, circular traversal."
+    },
+    {
+      "id": "OA-CRX-FLIPKART-BOUQUET-REVENUE",
+      "title": "Maximize Revenue From Contiguous Rose and Lily Bouquets",
+      "company": "Flipkart",
+      "assessmentType": "Flipkart campus internship coding test (candidate-reported)",
+      "difficulty": "Medium",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/flipkart-internship-interview-on-campus/",
+      "sourceType": "candidate_reported_actual_oa",
+      "evidenceNote": "The second question and the candidate’s recurrence allow both 01 and 10 and exclude reuse of selected positions. Difficulty and topics are editorial. No equivalent found in the repository or platform sources checked.",
+      "verificationStatus": "verified",
+      "durationMinutes": 90,
+      "statement": "Reconstructed from the candidate report. A binary string represents a row of flowers, with 0 for a rose and 1 for a lily. A bouquet of three consecutive roses earns p. A bouquet of two neighboring flowers, one of each kind in either order, earns q. Select nonoverlapping bouquets from the original row, leaving flowers unused if desired. Return the maximum total revenue. Reported example: p = 2, q = 3, row = 0001000. Output: 5. Topics: Dynamic programming, strings."
+    },
+    {
+      "id": "OA-CRX-INTUIT-ANCESTOR-PRODUCT",
+      "title": "Count Strict Ancestor Pairs Below a Product Threshold",
+      "company": "Intuit",
+      "assessmentType": "Intuit campus online coding test (candidate-reported)",
+      "difficulty": "Hard",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/intuit-interview-set-8-on-campus/",
+      "sourceType": "candidate_reported_actual_oa",
+      "evidenceNote": "The second problem compares the product of vertex labels with k. The sample edge list in the report has no corresponding threshold or output. Difficulty and topics are editorial. No equivalent found in the repository or platform sources checked.",
+      "verificationStatus": "verified",
+      "durationMinutes": 90,
+      "statement": "Reconstructed from the candidate report. Given a rooted tree described by parent-child pairs and a threshold k, count ordered pairs (u, v) where v is an ancestor of u and the product of their numerical node labels is strictly less than k. An input edge lists the parent first, while a counted pair lists the descendant first. Return the number of qualifying pairs. Topics: Trees, depth-first search, order statistics."
+    },
+    {
+      "id": "OA-CRX-PAYPAL-DICTIONARY-CLASSIFICATION",
+      "title": "Classify Passwords With a Weak-Word Dictionary",
+      "company": "PayPal",
+      "assessmentType": "PayPal 2023 online assessment (candidate-reported)",
+      "difficulty": "Easy",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/paypal-interview-experience-2023/",
+      "sourceType": "candidate_reported_actual_oa",
+      "evidenceNote": "The report lists ten MCQs and one coding task. It provides input fragments without expected classifications and does not prescribe case normalization. Difficulty and topics are editorial. No equivalent found in the repository or platform sources checked.",
+      "verificationStatus": "verified",
+      "durationMinutes": null,
+      "statement": "Reconstructed from the candidate report. Given an array of n passwords and a dictionary of m weak words, classify each password as weak or strong. A password is weak if it equals a dictionary word, contains one as a substring, consists entirely of digits 0–9, consists entirely of uppercase letters A–Z or entirely of lowercase letters a–z, or has fewer than six characters. Otherwise it is strong. Return one classification per password. Topics: Strings, substring search."
+    },
+    {
+      "id": "OA-CRX-SALESFORCE-CRICKET-FOURS",
+      "title": "Count Scoring Sequences Without Consecutive Fours",
+      "company": "Salesforce",
+      "assessmentType": "Salesforce Futureforce pool campus online coding round (candidate-reported)",
+      "difficulty": "Medium",
+      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/salesforce-interview-experience-for-associate-technical-consultant-pool-campus/",
+      "sourceType": "candidate_reported_actual_oa",
+      "evidenceNote": "The second problem lists separate permutations of the same scores. No fixed ball count or modulus is reported. Difficulty and topics are editorial. No equivalent found in the repository or platform sources checked.",
+      "verificationStatus": "verified",
+      "durationMinutes": 75,
+      "statement": "Reconstructed from the candidate report. Each ball scores 1, 2, 4 or 6 runs. Count ordered sequences of scores totaling N in which two consecutive balls never both score 4. Return the number of sequences. For N = 4, the report gives 6 sequences: (1,1,1,1), (1,1,2), (1,2,1), (2,1,1), (2,2) and (4). Topics: Dynamic programming, combinatorics."
+    }
+  ]
+}
