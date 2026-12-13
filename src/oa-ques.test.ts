@@ -106,9 +106,10 @@ describe('VERTEX OA Ques company tags and counts', () => {
     expect(new Set(batch.map(item => item.sourceUrl)).size).toBe(batch.length);
     for (const item of batch) {
       expect(item.sourceType).toBe('candidate_reported_actual_oa');
-      expect(item.verificationStatus).toBe('verified');
+      const pending = ['Cloudera', 'Nutanix'].includes(item.company);
+      expect(item.verificationStatus).toBe(pending ? 'pending_review' : 'verified');
       expect(new URL(item.sourceUrl).pathname).toMatch(/^\/interview-experiences\//);
-      expect(item.statement).toContain('Reconstructed from the candidate report');
+      expect(item.statement).toContain(pending ? 'Partial candidate account' : 'Reconstructed from the candidate report');
       expect(item.statement).toContain('Topics:');
       expect(item.evidenceNote).toBeTruthy();
     }
