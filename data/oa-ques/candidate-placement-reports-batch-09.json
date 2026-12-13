@@ -1,20 +1,7 @@
 {
   "batch": "candidate-placement-reports-batch-09",
-  "description": "Reconstructed candidate reports from an on-campus assessment and two IIT Delhi placement tests. Links point to the original accounts.",
+  "description": "Candidate reports from IIT Delhi placement repositories. GFG interview-experience-derived questions are excluded.",
   "records": [
-    {
-      "id": "OA-CRX-MAKEMYTRIP-ASCENDING-SUCCESSIONS",
-      "title": "Count Permutations Without Ascending Successions",
-      "company": "MakeMyTrip",
-      "assessmentType": "MakeMyTrip on-campus online coding round, second task (candidate-reported)",
-      "difficulty": "Hard",
-      "sourceUrl": "https://www.geeksforgeeks.org/interview-experiences/makemytrip-interview-experience-on-campus/",
-      "sourceType": "candidate_reported_actual_oa",
-      "evidenceNote": "The 100-point task forbids a directed adjacency. The examples confirm that a descending consecutive pair is legal. The report gives no size limit or modulus and lists different durations for different sets. Difficulty and topics are editorial. No equivalent found in the repository or platform sources checked.",
-      "verificationStatus": "verified",
-      "durationMinutes": null,
-      "statement": "Reconstructed from the candidate report. Given N, count the permutations of 1 through N in which no value x is immediately followed by x + 1. The reverse order is allowed. Return the count. For N = 3 the report gives 3 valid permutations, [1, 3, 2], [3, 2, 1] and [2, 1, 3]. Topics: Combinatorics, inclusion-exclusion."
-    },
     {
       "id": "OA-CRX-MICROSOFT-GROUP-SORT",
       "title": "Sort Fixed-Length Blocks by Their Concatenated Numbers",
