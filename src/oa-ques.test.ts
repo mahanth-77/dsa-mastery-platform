@@ -10,6 +10,11 @@ import candidateTcs from '../data/oa-ques/candidate-tcs-pyqs.json';
 const leetcodeBatches = import.meta.glob('../data/oa-ques/leetcode-batches/*.json', { eager: true, import: 'default' }) as Record<string, { records: any[] }>;
 const candidatePlacementBatches = import.meta.glob('../data/oa-ques/candidate-placement-reports-batch-*.json', { eager: true, import: 'default' }) as Record<string, { records: any[] }>;
 
+// Keep the audited totals through batch 07 fixed while independently reviewed batches coexist.
+const laterReports = Object.entries(candidatePlacementBatches)
+  .filter(([path]) => Number(path.match(/batch-(\d+)\.json$/)?.[1]) > 7)
+  .flatMap(([, batch]) => batch.records);
+
 const expandedRecords = [
   ...oaCatalogue.records,
   ...Object.values(leetcodeBatches).flatMap((batch) => batch.records),
@@ -70,11 +75,11 @@ describe('VERTEX OA Ques company tags and counts', () => {
   it('imports the audited source batches with explicit evidence classifications', () => {
     expect(oaCatalogue.catalogue).toBe('VERTEX OA Questions');
     expect(oaCatalogue.records).toHaveLength(2531);
-    expect(expandedRecords).toHaveLength(6306);
+    expect(expandedRecords).toHaveLength(6302 + laterReports.length);
     expect(new Set(expandedRecords.map((item: any) => item.id)).size).toBe(expandedRecords.length);
-    expect(expandedRecords.filter((item: any) => item.sourceType === 'candidate_reported_actual_oa')).toHaveLength(276);
+    expect(expandedRecords.filter((item: any) => item.sourceType === 'candidate_reported_actual_oa')).toHaveLength(272 + laterReports.length);
     expect(candidateTcs.records).toHaveLength(66);
-    expect(Object.values(candidatePlacementBatches).reduce((n, batch) => n + batch.records.length, 0)).toBe(147);
+    expect(Object.values(candidatePlacementBatches).reduce((n, batch) => n + batch.records.length, 0)).toBe(143 + laterReports.length);
     const requestedResearchLeads = candidatePlacementBatches['../data/oa-ques/candidate-placement-reports-batch-06.json']?.records || [];
     expect(requestedResearchLeads).toHaveLength(2);
     expect(requestedResearchLeads.every((item: any) => item.sourceType === 'oa_style_practice' && item.verificationStatus === 'pending_review')).toBe(true);
