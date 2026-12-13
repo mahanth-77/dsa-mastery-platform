@@ -1,7 +1,7 @@
 {
   "scope": "Seven tasks from three candidate reports, plus a second account of the prefix task. Only tasks meeting both source-quality and public-platform exclusion rules may enter the catalogue. Candidate reports do not establish employer confirmation.",
   "repository": "Reviewed related titles and statements in main 98d0f9e, scenarios, curriculum and proposed batches 08 through 11.",
-  "platformCoverage": "Targeted comparisons only; a negative search result is not proof of global uniqueness. Any question publicly available as a problem on a public coding platform is excluded, even when candidate-reported as a company OA.",
+  "platformCoverage": "Targeted comparisons only; a negative search result is not proof of global uniqueness. Any question publicly posted on a public coding platform is excluded under the user's strict rule, even when candidate-reported as a company OA.",
   "candidates": [
     {
       "company": "Amazon",
@@ -13,7 +13,7 @@
       "decision": "excluded",
       "id": "OA-CRX-AMAZON-PREFIX-ZEROS",
       "corroboration": "https://leetcode.com/discuss/post/6980238/",
-      "exclusionReason": "The question text is publicly posted on LeetCode Discuss. Under the user's strict rule, questions publicly available on a public coding platform are not eligible for this catalogue."
+      "exclusionReason": "The question text is publicly posted on LeetCode Discuss. Public-platform availability makes it ineligible under the strict catalogue rule."
     },
     {
       "company": "Amazon",
@@ -22,9 +22,10 @@
       "question": "A binary grid marks delivery centers with 1 and houses with 0. You may turn at most one house into a center. The distance between cells is the larger of their absolute row and column differences. Minimize the greatest distance from any remaining house to its closest center.",
       "evidence": "Problem 2 specifies Chebyshev distance and an optional single conversion. This differs from Manhattan-distance coverage.",
       "missing": "The candidate does not specify the result when no houses remain. A practice reconstruction supplies a convention without confirming the assessment rule.",
-      "decision": "pending_review",
+      "decision": "excluded",
       "id": "OA-CRX-AMAZON-GRID-COVERAGE",
-      "practiceReference": "https://prachub.com/coding-questions/minimize-delivery-grid-inconvenience"
+      "practiceReference": "https://prachub.com/coding-questions/minimize-delivery-grid-inconvenience",
+      "exclusionReason": "The full candidate question is publicly posted on LeetCode Discuss. Public-platform availability makes it ineligible under the strict catalogue rule."
     },
     {
       "company": "Uber",
@@ -33,8 +34,9 @@
       "question": "Start with an empty list. +X adds X and -X removes the first occurrence of X. After each update, report the number of pairs whose absolute difference equals the given limit. Return the counts in update order.",
       "evidence": "Question 4 requires a running count after insertions and removals, unlike the static pair-count problem. The 70 minutes cover all four questions.",
       "missing": "The report neither guarantees that X is present on removal nor specifies what happens if X is absent. It also does not clarify pair multiplicity for repeated values.",
-      "decision": "pending_review",
-      "id": "OA-CRX-UBER-DYNAMIC-DIFFERENCE"
+      "decision": "excluded",
+      "id": "OA-CRX-UBER-DYNAMIC-DIFFERENCE",
+      "exclusionReason": "The full candidate question is publicly posted on LeetCode Discuss. Public-platform availability makes it ineligible under the strict catalogue rule."
     },
     {
       "company": "Amazon",
@@ -53,7 +55,8 @@
       "question": "Clear a binary array by paying the current sum of a length-k window to zero one entry.",
       "evidence": "Problem 1 states a single conversion but its first worked example clears two entries in one step.",
       "missing": "Resolve the conflicting walkthrough before publication. FastPrep also lists this task.",
-      "decision": "pending_review"
+      "decision": "excluded",
+      "exclusionReason": "The candidate question is publicly posted on LeetCode Discuss, and its example is internally inconsistent."
     },
     {
       "company": "Uber",
@@ -72,7 +75,8 @@
       "question": "Sum every third entry in spiral order.",
       "evidence": "Question 3 refers to indices divisible by three.",
       "missing": "Index origin and spiral orientation are unspecified.",
-      "decision": "pending_review"
+      "decision": "excluded",
+      "exclusionReason": "The candidate question is publicly posted on LeetCode Discuss; missing indexing and orientation details do not make it eligible."
     }
   ]
 }
